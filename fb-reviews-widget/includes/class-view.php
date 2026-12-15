@@ -46,7 +46,9 @@ class View {
             }
             $this->view_svg->render();
         ?></div><?php
-        return preg_replace('/{slg}/', Plugin::SLG, preg_replace('/[\n\r]|(>)\s+(<)/', '$1$2', ob_get_clean()));
+        $html = preg_replace('/{slg}/', Plugin::SLG, preg_replace('/[\n\r]|(>)\s+(<)/', '$1$2', ob_get_clean()));
+        // A block or a page builder puts this HTML into content that WordPress scans for shortcodes afterwards, so no bracket leaves here as one; do_shortcode() turns &#91; back.
+        return strtr($html, array('[' => '&#091;', ']' => '&#093;'));
     }
 
     public function render_svg() {
